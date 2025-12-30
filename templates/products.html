@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block main %}
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+            </tr>
+            
+            {%for product in products%}
+                {%if loop.index % 2 == 0%}
+                    <tr class="even_row">
+                {%else%}
+                    <tr class="odd_row">
+                {%endif%}
+                    <td>{{product[0]}}</td>
+                    <td>{{product[1]}}</td>
+                    <td>{{product[2]}}</td>
+                </tr>
+            {% endfor %}
+
+        </table>
+        <br />
+{% endblock %}
